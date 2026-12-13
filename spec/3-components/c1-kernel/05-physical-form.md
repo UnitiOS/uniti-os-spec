@@ -1,6 +1,6 @@
 # C1 — Kernel: Physical form and reliability
 
-*In short:* what the kernel's storage promises, seen from outside — the truth only added and chained, every value held apart so that it can be redacted, derived storage that can always be rebuilt with the same answers, what each path of work promises, each organisation's data kept apart, what is backed up and how often, recovery to any point of the last 30 days, upgrades without stopping, export that can be verified, and a synchronous standby switched by a person. The storage chosen, and how each part is tested: [the guide's kernel](../../../implementation/components/c1-kernel.md#physical-form--the-storage-chosen).
+*In short:* what the kernel's storage promises, seen from outside — the truth only added and chained, every value held apart so that it can be redacted, derived storage that can always be rebuilt with the same answers, what each path of work promises, each organisation's data kept apart, what is backed up and how often, recovery to any point of the last 30 days, upgrades without stopping, export that can be verified, and a synchronous standby switched by a person. The storage chosen, and how each part is tested: the guide's kernel, `docs/guide/components/c1-kernel.md`.
 
 *Part of [C1 — Kernel](README.md). Specification only: open questions and notes are in the README.*
 
@@ -21,7 +21,7 @@
 | Facts rearranged | **The per-entity index** (the ledger) and **the two-range cards**; the search index and the indexes by action (D-119); they may hold plain values, rewritten on a redaction | Kernel | No; rebuilt |
 | Projections | Kept values, timelines, summaries ([C3](../c3-evaluator.md#what-is-kept-ready), D-118) | Evaluator | No; snapshots for sleep and recovery |
 
-*(D-117, D-155)* **What each path of work promises.** How each is served: [the guide](../../../implementation/components/c1-kernel.md#how-each-path-of-work-is-served).
+*(D-117, D-155)* **What each path of work promises.** How each is served: the guide, `docs/guide/components/c1-kernel.md`.
 
 | Path | What holds |
 |---|---|
@@ -42,7 +42,7 @@
 | **Search by written values** | **A search index** over written values of properties marked `searchable` ([C6](../c6-doors-in.md#reading-out), D-198), at the latest *R* only — a search at a past time takes the cards. Rewritten on a redaction; **searching is reading** — a match on a property closed to the asker never appears. *(D-122)* **In v1:** an exact match, by the start of a word, and by a part of a word ("budi" finds "Budiman"); **no tolerance of typing errors** ("bdui"), which can be added later, since the index is derived | Kernel |
 | **Indexes by action** — "what did agent X do today" | Actions found **by actor and by kind of action**, in order of position; read only through the read gate. By request key (D-28); by time: through the position, as the recorded time rises with the position | Kernel |
 
-*(D-153)* **What is kept, and how it is kept safe** — what an organisation and an operator rely on. How each row is built and tested: [the guide](../../../implementation/components/c1-kernel.md#physical-form--the-storage-chosen).
+*(D-153)* **What is kept, and how it is kept safe** — what an organisation and an operator rely on. How each row is built and tested: the guide, `docs/guide/components/c1-kernel.md`.
 
 | # | Topic | What holds |
 |---|---|---|
@@ -70,4 +70,4 @@
 | **Never two writers** | A **term number** of the writer: switching raises it, and the old machine, if it comes back, is refused by its lower number |
 | **The target of 15 minutes** | Rests on a person on call ([§6](../../6-targets-and-conformance.md#targets-and-failure-criteria), reliability) — stated openly |
 
-How the standby is tested: [the guide](../../../implementation/components/c1-kernel.md#physical-form--the-storage-chosen).
+How the standby is tested: the guide, `docs/guide/components/c1-kernel.md`.

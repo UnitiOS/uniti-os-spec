@@ -14,9 +14,9 @@ Duties of the web shell decided in other files: [§1 The shell](../1-scope.md#th
 
 **The design system** (D-282, D-283; [C13, the design system](c13-presentation/10-design-system.md#the-design-system)): the vocabulary of v1 and how each component behaves, the locked signals, the patterns of interaction, **WCAG 2.2 AA**, every pattern usable in a phone's browser.
 
-**Its technology in the browser** is inner technology, in [the implementation guide](../../implementation/1-technology.md#the-web-shells-technology) (D-301, D-370).
+**Its technology in the browser** is inner technology, in the implementation guide, `docs/guide/1-technology.md` (D-301, D-370).
 
-*For building* — the shell's build sheet, its technology in the browser, when each part is built, and its tests: [C14 — for building](../../implementation/components/c14-web-shell.md).
+*For building* — the shell's build sheet, its technology in the browser, when each part is built, and its tests: C14 — for building in the implementation guide, `docs/guide/components/c14-web-shell.md`.
 
 ## Open
 

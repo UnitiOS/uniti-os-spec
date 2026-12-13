@@ -60,13 +60,13 @@ Tested on five situations: authoring and freezing in Community OS; installing on
 | # | Guard |
 |---|---|
 | 1 | **Every module states the versions of the forms it uses** (point 5 above): a format found lacking gets a new version, and old modules stay readable |
-| 2 | **The format is in the specification** — [the module text format](12-module-text-format.md) (D-152); *D-370:* how a change of it is proposed and approved is in [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside) |
+| 2 | **The format is in the specification** — [the module text format](12-module-text-format.md) (D-152); *D-370:* how a change of it is proposed and approved is in C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md` |
 | 3 | **Tested on cases from many domains:** every module of the standard's conformance cases is translated into the format, and its results must stay exactly the same; *(D-132)* the system's own forms to the same bar, on their own suite of examples |
 | 4 | **There and back:** from the standard's notation to the document and back to the view, the meaning must not change, and the fingerprint must always be the same |
-| 5 | **A draft of a form is read as cards and examples before the compiler uses it** — how, in [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside) (D-370) |
+| 5 | **A draft of a form is read as cards and examples before the compiler uses it** — how, in C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md` (D-370) |
 
 - **A trap to guard, as an example:** many JSON readers take a number as inexact; the standard requires exact numbers (VALUE-4), so a number is written as text.
-- **The translator from the standard's notation** (point 3 above) is an importer, never a second compiler. *D-370:* what it is built on, and how CI runs it: [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside).
+- **The translator from the standard's notation** (point 3 above) is an importer, never a second compiler. *D-370:* what it is built on, and how CI runs it: C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md`.
 - *(D-152)* **Guard 2 applied:** the format is in the specification — [the module text format](12-module-text-format.md): its base, and each of the system's forms, entered with the design of the component that owns it.
 
 *Costs:* the source moves away from the standard's notation (meaning kept equal, proved mechanically by the translator and the conformance tests); developers may find a structured document less pleasant than the notation (a notation could later be offered as a way in, translated into the document).
@@ -106,14 +106,14 @@ Tested on six situations: a member freezes a community module; an organisation i
 Decisions:
 
 1. **The unit is one module set:** the installed versions and everything they use, named by a **set fingerprint** made from the fingerprints of its versions, a draft included. *D-369:* **the set fingerprint is SHA-256 over the canonical JSON** (RFC 8785, [the format](12-module-text-format.md#one-writing-and-the-fingerprint)) **of the map {address: the fingerprint of its version}**, a draft included by the fingerprint of its document.
-2. **Compiled per version, then linked per set.** *D-370:* how, and what is kept by which fingerprint: [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside).
-3. **A compiled model is a cache, not a store** — derived, never truth (D-60). *D-370:* where it is kept: [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside).
+2. **Compiled per version, then linked per set.** *D-370:* how, and what is kept by which fingerprint: C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md`.
+3. **A compiled model is a cache, not a store** — derived, never truth (D-60). *D-370:* where it is kept: C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md`.
 4. **Shared:** organisations with the same set use one model.
 5. **Built** in the **preparation phase of an installation**, before the cut, so the cut only moves a pointer (D-23); **at start-up** for current sets; **on demand** for scenarios, examples, and the past.
 6. **Which set is used.** **Writing** always uses the **current** set at the action's place in the order, backdated actions included (D-46; `form/04` §2.7). **Reading** (D-101, [C3](../c3-evaluator.md#the-questions-that-can-be-asked), point 4): by default **the set installed as known at *R*** (for *R* = now, the current set); **"with today's rules"** as an explicit choice, for restatements, always marked. The standard depends on the default: a projection for a past *R* "is never stale" (`form/06` §2.15) only if the module set is fixed at *R* too; the paper test's cases 3 and 11 (a message body produced again exactly; a regulator's report at the 30 Sep close that never changes) point the same way. **C2 decides only the mechanism:** any set can be compiled and served; the default belongs to C3 (CF-05, CF-08).
 7. **The compiler must not change meaning.** A compiled model is a result of the module set **and** of the compiler's program, so fixing the compiler could change past answers with no module or fact touched. The meaning of every form version is frozen like an address; a change of meaning needs a new form version (D-61). **Mechanical test:** compiling every set ever used again with a new compiler must give an identical model, proved by the model's fingerprint. If the old compiler was wrong against the standard, the fix is a **visible event**, never silent.
 
-*D-370:* how other systems compile and keep their models, compared: [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside).
+*D-370:* how other systems compile and keep their models, compared: C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md`.
 
 ### Compiler
 
@@ -146,4 +146,4 @@ Decisions:
 
 - **C3 reads the same intermediate representation** and must never interpret rules on its own (one judge, D-52); "meaning never changes silently" holds for the evaluator too.
 
-*How it is built* — its five stages, compiling per version and per set, what is cached, its tests in layers, its language, and the pace of change: [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside) (D-370).
+*How it is built* — its five stages, compiling per version and per set, what is cached, its tests in layers, its language, and the pace of change: C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md` (D-370).

@@ -155,7 +155,7 @@ A key with no period is refused: its meaning would be unclear. **A firing's peri
 
 ### Its doors
 
-*(D-352)* Each door with its callers, and what is given and what is answered ([component manifests](../../implementation/2-stages.md#component-manifests)).
+*(D-352)* Each door with its callers, and what is given and what is answered (component manifests in the implementation guide, `docs/guide/2-stages.md`).
 
 | # | Door | Callers | Given → answered | From |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@ A key with no period is refused: its meaning would be unclear. **A firing's peri
 - **Moving a scenario's clock forward** is the doors in's door "move the clock forward"; the move is a fact of the scenario ([C6](c6-doors-in.md#writing-in), point 7; [the clock](#the-clock-and-now), point 3), and its refusal `clock_backwards` is in the family of the write gate's rejections ([§4](../4-cross-cutting.md#the-catalogue-of-codes)). *D-354:* recorded as an action of the System kind "move the scenario's clock" through the write gate, which refuses a move back comparing with door 1's instant for that scenario; C5 reads the shift as a fact of the scenario.
 - **The count shown before installing or resuming with `fire_existing`** is shown by the module lifecycle (C10); before installing it comes with the impact of a change, the evaluator's door 7 ([C3](c3-evaluator.md#anticipating-and-testing), point 3; [C10](c10-module-lifecycle.md#installing)). *D-354:* before resuming, through the evaluator's door 4 — each reaction's condition over the entities at the present position.
 
-*For building* — the build sheet of reactions and the clock, when each door is first built, and its tests: [C5 — for building](../../implementation/components/c5-reactions-and-clock.md).
+*For building* — the build sheet of reactions and the clock, when each door is first built, and its tests: C5 — for building in the implementation guide, `docs/guide/components/c5-reactions-and-clock.md`.
 
 ## Open
 

@@ -6,7 +6,7 @@
 
 ### The system's own terms
 
-The terms the system adds, each with one sentence taken from the specification and a link to where it is defined. **Derived from the sections of the specification; no new decision.** Placed first because the invariants below already use them. The terms of building and running v1 — stage, manifest, preview and production, the system's owner — are in [the implementation guide](../implementation/README.md#terms). The standard's own terms — fact, action, actor, approver, valid time, recorded time, module, module set, draft, freeze, install, projection, rejection, rejection record, example, and the rest — are in [its glossary](../../uniti-standard/01-glossary.md) and are not repeated. Where a term has several meanings, each is named.
+The terms the system adds, each with one sentence taken from the specification and a link to where it is defined. **Derived from the sections of the specification; no new decision.** Placed first because the invariants below already use them. The terms of building and running v1 — stage, manifest, preview and production, the system's owner — are in the implementation guide, kept with the code in the repository of implementation, `docs/guide/` (D-399). The standard's own terms — fact, action, actor, approver, valid time, recorded time, module, module set, draft, freeze, install, projection, rejection, rejection record, example, and the rest — are in [its glossary](../../uniti-standard/01-glossary.md) and are not repeated. Where a term has several meanings, each is named.
 
 **Time and order**
 
@@ -154,7 +154,7 @@ The terms the system adds, each with one sentence taken from the specification a
 | ID | Invariant | Source |
 |---|---|---|
 | I-S1 | The approver is always a person. For work done with no person present (for example at capability level 6), a person may give the approval in advance, within limits; the gate checks that this approval exists. This is stricter than the standard, which does not require the approver to be a person. How it is recorded and checked: [Approval](#approval) (D-21) | D-19 |
-| I-S2 | Every component declares what it offers and what it uses. The form of the declaration: a manifest per component, checked by a machine ([the implementation guide](../implementation/2-stages.md#component-manifests)) | D-10, D-324 |
+| I-S2 | Every component declares what it offers and what it uses. The form of the declaration: a manifest per component, checked by a machine (the implementation guide, `docs/guide/2-stages.md`) | D-10, D-324 |
 | I-S3 | The actor is always taken from the login, never from the content of a request. *Only exception:* an example kernel takes the actor, the approver, and the recorded time as an example states them, since it holds no testimony ([C1](3-components/c1-kernel/03-content.md#action-and-fact), D-88) | D-21, D-88 |
 | I-S4 | **Mechanisms now; procedures as content later.** The system provides the mechanisms likely to be needed; procedures and policies (migration steps, recovery steps, retention, governance, the law) are content in modules, adjusted when the need is known | D-53 |
 
@@ -264,7 +264,7 @@ The components that carry these mechanisms are listed in [Components](#component
 - Every component of v1 and its code is declared, so that a graph of the system can be derived from the declarations.
 - **Every component also declares the content addresses it relies on** (D-84), so that the code's dependence on content is visible, as small as possible, and checked when a base module is frozen ([C2](3-components/c2-model-store/11-base-modules.md#base-modules-the-application-and-the-birth-package)).
 - The interface that shows and works with that graph (combining code hosting, boards, discussion) belongs to Community OS.
-- *D-323 – D-325:* **one manifest per component, checked against the code by a machine.** Community OS derives its map from the sources, not from v1's kernel or doors — the repository (manifests and code), Git hosting, CI, and its own workspaces. What a manifest states: [the implementation guide](../implementation/2-stages.md#component-manifests).
+- *D-323 – D-325:* **one manifest per component, checked against the code by a machine.** Community OS derives its map from the sources, not from v1's kernel or doors — the repository (manifests and code), Git hosting, CI, and its own workspaces. What a manifest states: the implementation guide, `docs/guide/2-stages.md`.
 
 ### Components
 

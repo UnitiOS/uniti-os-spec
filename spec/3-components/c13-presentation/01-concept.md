@@ -72,4 +72,4 @@
 - **The checks of installation of a view** (`view.3`, `view.4`, `view.7`, `view.8`, `view.10`, `view.11`, `view_extension.1` – `view_extension.3`) are the compiler's ([the format](../c2-model-store/12-module-text-format.md#the-checks-of-the-format)).
 - **Fetching the file of a document issued** is the doors in's fetching a file, through the read gate ([C12](../c12-read-gate.md#its-doors), door 3).
 
-*For building* — the build sheet of presentation, when each door is first built, the prototype, and the matters left to implementation: [C13 — for building](../../../implementation/components/c13-presentation.md).
+*For building* — the build sheet of presentation, when each door is first built, the prototype, and the matters left to implementation: C13 — for building in the implementation guide, `docs/guide/components/c13-presentation.md`.

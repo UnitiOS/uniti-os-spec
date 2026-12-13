@@ -178,7 +178,7 @@
 
 ### Order and actions at the same time
 
-*(D-97)* Root question: **how does an action take its place in the order, how may checking run in parallel without changing any result, and what happens to a request sent again?** The logic only. The numbers belong to storage and speed (D-49): the targets for the write gate and the kernel ([§6](../6-targets-and-conformance.md#targets-and-failure-criteria), D-115); how they were measured: [the guide's kernel](../../implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing) (D-370).
+*(D-97)* Root question: **how does an action take its place in the order, how may checking run in parallel without changing any result, and what happens to a request sent again?** The logic only. The numbers belong to storage and speed (D-49): the targets for the write gate and the kernel ([§6](../6-targets-and-conformance.md#targets-and-failure-criteria), D-115); how they were measured: the guide's kernel, `docs/guide/components/c1-kernel.md` (D-370).
 
 **Kept:** storing is one at a time, and the kernel's order guard accepts an action only if it "follows order number *N*" (D-48); a request sent again with the same key gets the first result (D-28); an implementation may compute in any way if the result is exactly the same (CALC-19); actions are checked one at a time in the order recorded, also with the same recorded time (`form/06` §2.12).
 
@@ -282,7 +282,7 @@ Every outcome as the standard's. Example 3 is accepted with a warning; example 6
 
 Rejection records are not read through the gate: the read gate reads them through the kernel's door 8 ([C12](c12-read-gate.md#its-doors), door 4).
 
-*For building* — the write gate's build sheet, when each part is built, and its tests: [C4 — for building](../../implementation/components/c4-write-gate.md).
+*For building* — the write gate's build sheet, when each part is built, and its tests: C4 — for building in the implementation guide, `docs/guide/components/c4-write-gate.md`.
 
 ## Open
 

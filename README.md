@@ -1,6 +1,6 @@
 # System Design — The First System Built on the Uniti Standard
 
-This directory produces one thing: **the specification and implementation guide** for the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)).
+This directory produces one thing: **the specification** of the first system built on the [Uniti Standard](../uniti-standard/README.md) ([D-01](log.md)). The implementation guide, written here until building began, now lives with the code, in the repository of implementation (D-399).
 
 ## Uniti in plain words
 
@@ -8,9 +8,9 @@ This directory produces one thing: **the specification and implementation guide*
 
 ## Status
 
-The specification is **closed** (11 Dec 2026), in its build-ready edition: every component states only what holds now, each with its numbered doors, and every component has passed a test of readiness; it is **kept apart from the implementation guide** (D-359 – D-361), so that it states only what can be observed or relied on from outside the system. **The closing blind paper test** traced nine stories end to end from the specification and the standard alone — six as expected, three in part, none failing, and no meaning lost in the split; its seams were settled (D-375 – D-379; [the third run](appendix/main-paths-paper-test.md#third-run--the-closing-11-dec-2026)). **Next:** building starts at stage 0, after the preparations in [the order of preparing](implementation/2-stages.md#the-order-of-preparing), as [the implementation guide](implementation/README.md) sets out.
+The specification is **closed** (11 Dec 2026), in its build-ready edition: every component states only what holds now, each with its numbered doors, and every component has passed a test of readiness; it is **kept apart from the implementation guide** (D-359 – D-361), so that it states only what can be observed or relied on from outside the system. **The closing blind paper test** traced nine stories end to end from the specification and the standard alone — six as expected, three in part, none failing, and no meaning lost in the split; its seams were settled (D-375 – D-379; [the third run](appendix/main-paths-paper-test.md#third-run--the-closing-11-dec-2026)). **Building has started**, in the repository of implementation (D-399). **This directory changes only when the findings met while building are folded in, at the end of each stage**, in a session of the specification apart from the work of building, and tagged. Corrections made before that rule: D-380, D-391, D-395 – D-397.
 
-**The progress of implementation:** kept in the README of the repository of implementation *(link added when stage 0 creates it)*.
+**The progress of implementation, and the findings waiting to be folded in:** in the repository of implementation — its `README.md` and `docs/findings.md`.
 
 ## The components
 
@@ -73,7 +73,7 @@ flowchart TB
 | Reader | Read first | Then | Background |
 |---|---|---|---|
 | **People** | This README; [§1 Scope](spec/1-scope.md) | The "*In short*" and [the system's own terms](spec/2-architecture.md#the-systems-own-terms) of [§2](spec/2-architecture.md); then the "*In short*" at the head of any component ([the list](spec/2-architecture.md#components)) | [`log.md`](log.md) for the reason behind a decision |
-| **Those who build it** — the coding agents (D-334, D-360) | **[`spec/`](spec/), [the implementation guide](implementation/README.md), and [the standard](../uniti-standard/README.md).** Start at [the guide](implementation/README.md): its stages, ways of reading per stage, and the build sheet of the component being built | The specification of that component; [the system's own terms](spec/2-architecture.md#the-systems-own-terms); [`spec/conformance/`](spec/conformance/README.md) | [`log.md`](log.md), [`explore/`](explore/README.md), [`appendix/`](appendix/), [`test/`](test/README.md) — opened only to find a reason |
+| **Those who build it** — the coding agents (D-334, D-399) | **[`spec/`](spec/) and [the standard](../uniti-standard/README.md)**, at the version the repository of implementation locks, with the findings approved in its `docs/findings.md`. How v1 is built: the implementation guide there, `docs/guide/` | The specification of that component; [the system's own terms](spec/2-architecture.md#the-systems-own-terms); [`spec/conformance/`](spec/conformance/README.md) | [`log.md`](log.md), [`explore/`](explore/README.md), [`appendix/`](appendix/), [`test/`](test/README.md) — opened only to find a reason |
 
 ## Sections
 
@@ -83,7 +83,7 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 |---|---|---|---|---|
 | 1 | Scope of v1 — purpose, in and out of scope, the shell, documents, users, when v1 is done | [`spec/1-scope.md`](spec/1-scope.md) | Done | — |
 | 2 | Architecture — the system's own terms, principles, places of content and mechanisms, components and their boundaries, main paths | [`spec/2-architecture.md`](spec/2-architecture.md) | Done | — |
-| 3 | Components — one file or folder per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel/README.md), [C2 model store](spec/3-components/c2-model-store/README.md), [C3 evaluator](spec/3-components/c3-evaluator.md), [C4 write gate](spec/3-components/c4-write-gate.md), [C5 reactions and clock](spec/3-components/c5-reactions-and-clock.md), [C6 doors in](spec/3-components/c6-doors-in.md), [C7 identity](spec/3-components/c7-identity.md), [C10 module lifecycle](spec/3-components/c10-module-lifecycle.md), [C11 doors out](spec/3-components/c11-doors-out.md), [C12 read gate](spec/3-components/c12-read-gate.md), [C13 presentation](spec/3-components/c13-presentation/README.md), [C14 web shell](spec/3-components/c14-web-shell.md) | Done — every component with its build sheet | — |
+| 3 | Components — one file or folder per component | `spec/3-components/` — [C1 kernel](spec/3-components/c1-kernel/README.md), [C2 model store](spec/3-components/c2-model-store/README.md), [C3 evaluator](spec/3-components/c3-evaluator.md), [C4 write gate](spec/3-components/c4-write-gate.md), [C5 reactions and clock](spec/3-components/c5-reactions-and-clock.md), [C6 doors in](spec/3-components/c6-doors-in.md), [C7 identity](spec/3-components/c7-identity.md), [C10 module lifecycle](spec/3-components/c10-module-lifecycle.md), [C11 doors out](spec/3-components/c11-doors-out.md), [C12 read gate](spec/3-components/c12-read-gate.md), [C13 presentation](spec/3-components/c13-presentation/README.md), [C14 web shell](spec/3-components/c14-web-shell.md) | Done | — |
 | 4 | Cross-cutting — security, refusals and errors, personal data, versions, observability, performance targets | [`spec/4-cross-cutting.md`](spec/4-cross-cutting.md) | Done | — |
 | 5 | Technology | [`spec/5-technology.md`](spec/5-technology.md) | Done | — |
 | 6 | Targets and conformance — what conformance means, the reference loads, targets and failure criteria, what this specification leaves open | [`spec/6-targets-and-conformance.md`](spec/6-targets-and-conformance.md) | Done | — |
@@ -95,7 +95,6 @@ Statuses: **Not started**, **In discussion**, **Done**. A section is done when i
 | [`README.md`](README.md) | The front door: Uniti in plain words, the status, the components, ways of reading, the map of topics | Guide |
 | [`spec/`](spec/) | One file per section; a component is a file, or a folder when it outgrew one | **The specification** |
 | [`spec/conformance/`](spec/conformance/README.md) | The system's own conformance suites: the samples of its forms | **The specification** |
-| [`implementation/`](implementation/README.md) | How v1 is built and run: stages, the inner technology, testing method, change control, operations, handing over, a build sheet per component | **The implementation guide** — not specification |
 | [`log.md`](log.md) | One line per decision (D-xx), withdrawn questions, and points settled that must not be revisited | Background — not specification |
 | [`explore/`](explore/README.md) | Topics that may widen or re-evaluate the design; not decisions | Background — not specification |
 | [`appendix/`](appendix/) | Supporting analyses that a specification section cites | Background — not specification |
@@ -133,7 +132,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Identity across organisations | [§2](spec/2-architecture.md#identity-across-organisations) |
 | Migration | [§2](spec/2-architecture.md#migration) |
 | Request keys, rejection records, projections, the simulated clock | [§2](spec/2-architecture.md#smaller-boundary-decisions) |
-| Component declarations (manifests) | [§2](spec/2-architecture.md#component-declarations); [guide](implementation/2-stages.md#component-manifests) |
+| Component declarations (manifests) | [§2](spec/2-architecture.md#component-declarations); guide, `docs/guide/2-stages.md` |
 | What the shell, presentation, and documents ask of each component | [§2](spec/2-architecture.md#widening-to-come) |
 | The paper test across the main paths: goals, paths, method, cases | [appendix](appendix/main-paths-paper-test.md) |
 
@@ -151,22 +150,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Targets and failure criteria | [§6](spec/6-targets-and-conformance.md#targets-and-failure-criteria) |
 | What this specification leaves open, to be settled while building | [§6](spec/6-targets-and-conformance.md#not-fixed-by-this-specification) |
 
-**The implementation guide** (how v1 is built and run — not specification)
-
-| Topic | Main place |
-|---|---|
-| What the guide is; its terms; the stages at a glance; ways of reading per stage | [guide](implementation/README.md) |
-| The inner technology — the stack of v1, what the PoC leaves and the lessons behind the rules, libraries, the web shell's technology, the engine of documents, where v1 runs, CI, the store of files | [guide](implementation/1-technology.md) |
-| The stages; what stage 1 takes from later stages; the conformance suites by stage; the order of preparing | [guide](implementation/2-stages.md#stages) |
-| The frame of implementation — two environments, four phases, the point of freezing the format of the data | [guide](implementation/2-stages.md#the-frame-of-implementation) |
-| Component manifests — one component a folder of crates with one door crate; the checker in CI | [guide](implementation/2-stages.md#component-manifests) |
-| The matters decided at implementation, with their evidence and stage | [guide](implementation/2-stages.md#matters-decided-at-implementation) |
-| Testing — the method, speed and load, how targets are measured, when a target fails | [guide](implementation/3-testing.md) |
-| The outside agent's test | [guide](implementation/3-testing.md#the-outside-agents-test) |
-| Change control — the specification changed first; the line is behaviour | [guide](implementation/3-testing.md#change-control) |
-| Operations — keys and releases, Uniti's own installations, the second person, the maintainer's handbook | [guide](implementation/4-operations.md) |
-| Handing over; the coding agents' environment; the rules of the clean edition; readiness tests | [guide](implementation/5-handing-over.md) |
-| A build sheet per component — the doors it offers and uses, what it keeps, its stages, when each door is first built | [guide](implementation/components/) |
+**The implementation guide** — how v1 is built and run, not specification — is in the repository of implementation, `docs/guide/` (D-399).
 
 **The kernel (C1)** — [folder](spec/3-components/c1-kernel/README.md)
 
@@ -182,9 +166,9 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The kernel's doors — 13, search, actions by actor or kind, and the kernel's state among them (D-364); the order guard; finding an action by its request key | [04 doors](spec/3-components/c1-kernel/04-doors.md) |
 | Physical form and reliability: each organisation's data kept apart, the journal, the value store, redaction, backup, upgrades, encryption, export, attachments, indexes, the needs of reading | [05 physical form](spec/3-components/c1-kernel/05-physical-form.md) |
 | Replication and the standby machine | [05](spec/3-components/c1-kernel/05-physical-form.md#replication-and-the-standby-machine) |
-| The storage chosen; the joint session on storage and speed — its three questions answered, the open risks and their triggers; the lessons behind the kernel's rules | [storage, in the guide](implementation/components/c1-kernel.md#physical-form--the-storage-chosen); [the session's closing](implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing); [lessons](implementation/components/c1-kernel.md#lessons-behind-the-rules) |
+| The storage chosen; the joint session on storage and speed — its three questions answered, the open risks and their triggers; the lessons behind the kernel's rules | storage, in the guide, `docs/guide/components/c1-kernel.md`; the session's closing in the implementation guide, `docs/guide/components/c1-kernel.md`; lessons in the implementation guide, `docs/guide/components/c1-kernel.md` |
 | The numbers left open | [06 closing](spec/3-components/c1-kernel/06-closing.md#closing) |
-| The kernel's build sheet | [build sheet, in the guide](implementation/components/c1-kernel.md#build-sheet) |
+| The kernel's build sheet | build sheet, in the guide, `docs/guide/components/c1-kernel.md` |
 
 **The graph (C2)** — [folder](spec/3-components/c2-model-store/README.md)
 
@@ -205,8 +189,8 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Agent workflows (an agent's fence and brief) | [10](spec/3-components/c2-model-store/10-agent-workflows.md) |
 | Base modules, the application, the birth package | [11](spec/3-components/c2-model-store/11-base-modules.md) |
 | The module text format: its principles; the system's forms — settings, the kind of action, the extensions of the rule language, the read rule, the reaction, the mappings, the agent workflow, the hold, the forms of presentation; the checks of the format; the fingerprint | [12 format](spec/3-components/c2-model-store/12-module-text-format.md) |
-| The graph's closing; the load map; its build sheet | [13 closing](spec/3-components/c2-model-store/13-closing.md); [build sheet, in the guide](implementation/components/c2-model-store.md#build-sheet) |
-| The compiler inside — its stages, caching, and the translator (for building) | [guide](implementation/components/c2-model-store.md#the-compiler-inside) |
+| The graph's closing; the load map; its build sheet | [13 closing](spec/3-components/c2-model-store/13-closing.md); build sheet, in the guide, `docs/guide/components/c2-model-store.md` |
+| The compiler inside — its stages, caching, and the translator (for building) | guide, `docs/guide/components/c2-model-store.md` |
 | Agents reading and building the graph; the learning loop | [C6](spec/3-components/c6-doors-in.md#mcp-tools), from MCP tools to the learning loop |
 
 **The evaluator (C3)** — [file](spec/3-components/c3-evaluator.md)
@@ -222,7 +206,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | What is kept ready: values and timelines, projections, facts rearranged, ready lists | [C3](spec/3-components/c3-evaluator.md#what-is-kept-ready) |
 | The evaluator's doors: two groups of callers, reading rights in two layers, the doors and their load | [C3](spec/3-components/c3-evaluator.md#the-evaluators-doors) |
 | Knowing what changed: two axes of change; following the order of actions; "still valid?"; conditions of reactions as timelines | [C3](spec/3-components/c3-evaluator.md#knowing-what-changed) |
-| Its closing; its build sheet | [C3](spec/3-components/c3-evaluator.md#closing); [build sheet, in the guide](implementation/components/c3-evaluator.md#build-sheet) |
+| Its closing; its build sheet | [C3](spec/3-components/c3-evaluator.md#closing); build sheet, in the guide, `docs/guide/components/c3-evaluator.md` |
 
 **The write gate (C4)** — [file](spec/3-components/c4-write-gate.md)
 
@@ -236,7 +220,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The closed list of special actions; retracting a type; "find or create"; merging duplicate entities | [C4](spec/3-components/c4-write-gate.md#special-actions) |
 | Order and parallel checking; read sets; hot items; request keys | [C4](spec/3-components/c4-write-gate.md#order-and-actions-at-the-same-time) |
 | Rejection records; answers and warnings; "check only"; the gate's doors | [C4](spec/3-components/c4-write-gate.md#rejections-answers-and-doors) |
-| Its closing; its build sheet | [C4](spec/3-components/c4-write-gate.md#closing); [build sheet, in the guide](implementation/components/c4-write-gate.md#build-sheet) |
+| Its closing; its build sheet | [C4](spec/3-components/c4-write-gate.md#closing); build sheet, in the guide, `docs/guide/components/c4-write-gate.md` |
 
 **Reactions and clock (C5)** — [file](spec/3-components/c5-reactions-and-clock.md)
 
@@ -248,7 +232,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | A reaction's own action: the responsible person; "told"; the reason and the request key | [C5](spec/3-components/c5-reactions-and-clock.md#a-reactions-own-action) |
 | Gathering and waking agents | [C5](spec/3-components/c5-reactions-and-clock.md#gathering-and-waking-agents) |
 | Reactions across time: pausing and resuming; a window at a cut; the firing log from the facts | [C5](spec/3-components/c5-reactions-and-clock.md#reactions-across-time) |
-| Its closing; its build sheet and its doors; the form of a reaction | [C5](spec/3-components/c5-reactions-and-clock.md#closing); [build sheet, in the guide](implementation/components/c5-reactions-and-clock.md#build-sheet); [its doors](spec/3-components/c5-reactions-and-clock.md#its-doors); [format](spec/3-components/c2-model-store/12-module-text-format.md#the-reaction) |
+| Its closing; its build sheet and its doors; the form of a reaction | [C5](spec/3-components/c5-reactions-and-clock.md#closing); build sheet, in the guide, `docs/guide/components/c5-reactions-and-clock.md`; [its doors](spec/3-components/c5-reactions-and-clock.md#its-doors); [format](spec/3-components/c2-model-store/12-module-text-format.md#the-reaction) |
 
 **Doors in (C6)** — [file](spec/3-components/c6-doors-in.md)
 
@@ -266,7 +250,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | The form of the model for agents: a map and cards; errors back to the agent; the graph as a semantic layer | [C6](spec/3-components/c6-doors-in.md#the-form-of-the-model-for-agents) |
 | Building through the Studio: the Studio's agent an ordinary workflow; no whole module text from an agent | [C6](spec/3-components/c6-doors-in.md#building-through-the-studio) |
 | The learning loop of agents; the doors "corrections" and "repeated questions" | [C6](spec/3-components/c6-doors-in.md#the-learning-loop) |
-| Its closing; its build sheet | [C6](spec/3-components/c6-doors-in.md#closing), [appendix](appendix/doors-in-blind-test.md); [build sheet, in the guide](implementation/components/c6-doors-in.md#build-sheet) |
+| Its closing; its build sheet | [C6](spec/3-components/c6-doors-in.md#closing), [appendix](appendix/doors-in-blind-test.md); build sheet, in the guide, `docs/guide/components/c6-doors-in.md` |
 
 **Identity (C7)** — [file](spec/3-components/c7-identity.md)
 
@@ -278,7 +262,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Agents and outside systems: a chat task as one allowing; a woken agent's token; signatures and keys of outside systems | [C7](spec/3-components/c7-identity.md#agents-and-outside-systems) |
 | The life of an identity: invitations, several passkeys, recovery, leaving and the handover list, erasure, relocation, operator access | [C7](spec/3-components/c7-identity.md#the-life-of-an-identity) |
 | The vault: entering and never showing secrets; backup and the installation's key; replacing a secret | [C7](spec/3-components/c7-identity.md#the-vault) |
-| Its closing; its build sheet and its doors | [C7](spec/3-components/c7-identity.md#closing); [build sheet, in the guide](implementation/components/c7-identity.md#build-sheet); [its doors](spec/3-components/c7-identity.md#its-doors) |
+| Its closing; its build sheet and its doors | [C7](spec/3-components/c7-identity.md#closing); build sheet, in the guide, `docs/guide/components/c7-identity.md`; [its doors](spec/3-components/c7-identity.md#its-doors) |
 
 **The module lifecycle (C10)** — [file](spec/3-components/c10-module-lifecycle.md)
 
@@ -291,7 +275,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Quality: three layers; the health measures; who confirms an expected result | [C10](spec/3-components/c10-module-lifecycle.md#quality) |
 | Installing: the three closed steps and one confirmation; what is seen before deciding; the advance approval per module version | [C10](spec/3-components/c10-module-lifecycle.md#installing) |
 | Modules in and out: the module package and its door; a draft sent home, offers; publishing to Community OS | [C10](spec/3-components/c10-module-lifecycle.md#modules-in-and-out) |
-| Its closing; its build sheet | [C10](spec/3-components/c10-module-lifecycle.md#closing); [build sheet, in the guide](implementation/components/c10-module-lifecycle.md#build-sheet) |
+| Its closing; its build sheet | [C10](spec/3-components/c10-module-lifecycle.md#closing); build sheet, in the guide, `docs/guide/components/c10-module-lifecycle.md` |
 
 **Doors out (C11)** — [file](spec/3-components/c11-doors-out.md)
 
@@ -303,7 +287,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Delivering once: keys per channel; three states of what comes back; giving up; the result as a fact; going on after a crash | [C11](spec/3-components/c11-doors-out.md#delivering-once) |
 | Waking agents: a token per task, a key per workflow, and the risk of the second | [C11](spec/3-components/c11-doors-out.md#waking-agents) |
 | Limits, and kinds of kernel: per organisation, per destination, the ceiling per mapping per day; the load map | [C11](spec/3-components/c11-doors-out.md#limits-and-kinds-of-kernel) |
-| Its closing; its build sheet and its doors | [C11](spec/3-components/c11-doors-out.md#closing), [appendix](appendix/doors-out-blind-test.md); [build sheet, in the guide](implementation/components/c11-doors-out.md#build-sheet); [its doors](spec/3-components/c11-doors-out.md#its-doors) |
+| Its closing; its build sheet and its doors | [C11](spec/3-components/c11-doors-out.md#closing), [appendix](appendix/doors-out-blind-test.md); build sheet, in the guide, `docs/guide/components/c11-doors-out.md`; [its doors](spec/3-components/c11-doors-out.md#its-doors) |
 
 **The read gate (C12)** — [file](spec/3-components/c12-read-gate.md)
 
@@ -316,7 +300,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | What is released, and how: lists and counts, the scope stated; how what is closed appears | [C12](spec/3-components/c12-read-gate.md#what-is-released-and-how) |
 | Messages out and exports: the address of a message; the notice "not sent"; the record of releases | [C12](spec/3-components/c12-read-gate.md#messages-out-and-exports) |
 | Speed: rules sorted by what they read; kept values; verdicts within one request | [C12](spec/3-components/c12-read-gate.md#speed) |
-| Its closing; its build sheet and its doors | [C12](spec/3-components/c12-read-gate.md#closing); [build sheet, in the guide](implementation/components/c12-read-gate.md#build-sheet); [its doors](spec/3-components/c12-read-gate.md#its-doors) |
+| Its closing; its build sheet and its doors | [C12](spec/3-components/c12-read-gate.md#closing); build sheet, in the guide, `docs/guide/components/c12-read-gate.md`; [its doors](spec/3-components/c12-read-gate.md#its-doors) |
 
 **Presentation (C13) and the web shell (C14)** — [folder](spec/3-components/c13-presentation/README.md)
 
@@ -324,7 +308,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 |---|---|
 | Presentation as a whole; its parts in reading order; its closing | [C13](spec/3-components/c13-presentation/README.md); [appendix](appendix/presentation-blind-test.md) |
 | Concept and boundaries — no new crossing or judge, asking as the reader, the page description the one contract; two paths; the four roles of a document as mechanisms | [01 concept](spec/3-components/c13-presentation/01-concept.md) |
-| Presentation's build sheet and its doors — compose a page, issue a document, produce it again, a view's examples rendered | [build sheet, in the guide](implementation/components/c13-presentation.md#build-sheet); [its doors](spec/3-components/c13-presentation/01-concept.md#its-doors) |
+| Presentation's build sheet and its doors — compose a page, issue a document, produce it again, a view's examples rendered | build sheet, in the guide, `docs/guide/components/c13-presentation.md`; [its doors](spec/3-components/c13-presentation/01-concept.md#its-doors) |
 | The form of a view: the nine page patterns; pointing by address, a condition for showing; named parts and extending; the written form `view` and the example `shows` | [02 form of a view](spec/3-components/c13-presentation/02-form-of-a-view.md) |
 | Text: formatted text; the clause; a rule and its clause; import and proof | [03 text](spec/3-components/c13-presentation/03-text.md) |
 | The generated base: computed from the model, names from model addresses, personal properties never a column of a generated list | [04 generated base](spec/3-components/c13-presentation/04-generated-base.md) |
@@ -335,7 +319,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 | Channels: one page description for the shell and MCP Apps; the reader's language; notices | [09 channels](spec/3-components/c13-presentation/09-channels.md) |
 | The design system: the closed vocabulary of v1, inputs per value type, kinds of chart, WCAG 2.2 AA, a phone's browser | [10 design system](spec/3-components/c13-presentation/10-design-system.md) |
 | After v1: one meaning, several places of keeping; the space of work; the guards v1 keeps now | [11 after v1](spec/3-components/c13-presentation/11-after-v1.md) |
-| The web shell: its role and boundary; its build sheet | [C14](spec/3-components/c14-web-shell.md); [build sheet, in the guide](implementation/components/c14-web-shell.md#build-sheet) |
+| The web shell: its role and boundary; its build sheet | [C14](spec/3-components/c14-web-shell.md); build sheet, in the guide, `docs/guide/components/c14-web-shell.md` |
 
 **Cross-cutting (§4)** — [file](spec/4-cross-cutting.md)
 
@@ -371,6 +355,7 @@ Where each topic is decided: **one main place** per topic. Search [`log.md`](log
 
 ## Related directories
 
+- `uniti-os/` — the repository of implementation: the code, the implementation guide, the decisions about building, the progress, and the findings waiting for this directory (D-399).
 - [`uniti-standard/`](../uniti-standard/README.md) — the standard this system is built on. Where it defines a result, the system follows it; where it is silent or has holes, the system decides and records a candidate finding in [`standard-findings.md`](standard-findings.md).
 - [`PoC/`](../PoC/README.md) — the closed prototypes: a source of lessons, not a code base.
 - [`doc/`](../doc/) — vision documents (PDF).

@@ -12,15 +12,15 @@
 
 ### Load map
 
-*(D-171)* The load map ([testing](../../../implementation/3-testing.md#speed-and-load), D-49): the graph's operations, how often they run, the size of their data, and which are expensive.
+*(D-171)* The load map (testing in the implementation guide, `docs/guide/3-testing.md`, D-49): the graph's operations, how often they run, the size of their data, and which are expensive.
 
 | Operation | How often | Size | Expensive? |
 |---|---|---|---|
 | **The doors** — cards, indexes per caller, the set resolver | Very often: C4 on every action, C3 and C12 on every reading | Answered from memory over a small model | No |
-| **Compiling one version** — read, check, index | Once per version ever, kept by its fingerprint and shared by every organisation that uses it (D-63) | Small — *D-370:* the prototype's measure in [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside) | No |
-| **Linking one set** | At the preparation of an installation, at start, and on demand — a scenario's draft at every change, a module's own set for its examples, a past set for a question about a past *R* | Milliseconds a set — *D-370:* the prototype's measure in [C2 — for building](../../../implementation/components/c2-model-store.md#the-compiler-inside) | No; a draft changed often compiles only the draft again and links again |
-| **Compiled models kept in memory** | One per set in use | The modules of the set | **Watched:** every organisation's set holds its own application, so whole sets are rarely shared — only versions are. The memory of many organisations on one infrastructure is measured in the load test of the whole system ([testing](../../../implementation/3-testing.md#speed-and-load)); a model of a kernel asleep may be dropped, since it is a cache (D-63) |
+| **Compiling one version** — read, check, index | Once per version ever, kept by its fingerprint and shared by every organisation that uses it (D-63) | Small — *D-370:* the prototype's measure in C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md` | No |
+| **Linking one set** | At the preparation of an installation, at start, and on demand — a scenario's draft at every change, a module's own set for its examples, a past set for a question about a past *R* | Milliseconds a set — *D-370:* the prototype's measure in C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md` | No; a draft changed often compiles only the draft again and links again |
+| **Compiled models kept in memory** | One per set in use | The modules of the set | **Watched:** every organisation's set holds its own application, so whole sets are rarely shared — only versions are. The memory of many organisations on one infrastructure is measured in the load test of the whole system (testing in the implementation guide, `docs/guide/3-testing.md`); a model of a kernel asleep may be dropped, since it is a cache (D-63) |
 | **Comparing two sets** — the behaviour-change report | At every installation and freezing | Small | No; **the numbers of the impact** on real data are the evaluator's, in the background (D-105, D-107) |
 | **Quality rules and health** over the meta view | At every freezing; health on demand | One meta view per set or draft | Computed by C3 at the call of C10 (D-107) |
 
-*For building* — the graph's build sheet, when each part is built, and its tests: [C2 — for building](../../../implementation/components/c2-model-store.md).
+*For building* — the graph's build sheet, when each part is built, and its tests: C2 — for building in the implementation guide, `docs/guide/components/c2-model-store.md`.

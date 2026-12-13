@@ -235,7 +235,7 @@ The MCP tools per workflow: [C6](c6-doors-in.md#mcp-tools) (D-200). The credenti
 
 **Not doors it offers:** identity's own acts are submitted to the write gate and carried out when recorded, caught up after a crash from the evaluator's door 14 (D-344); what the confirmation page and the handover list show, and the name a passkey shows, are asked of the read gate; *D-375:* "would be rejected now" on the confirmation page is asked of the write gate's "check only" (door 3), its answer filtered by the read gate's door 4.
 
-*For building* — identity's build sheet, when each door is first built, its libraries, and its tests: [C7 — for building](../../implementation/components/c7-identity.md).
+*For building* — identity's build sheet, when each door is first built, its libraries, and its tests: C7 — for building in the implementation guide, `docs/guide/components/c7-identity.md`.
 
 ## Open
 

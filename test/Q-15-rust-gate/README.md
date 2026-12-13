@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Question** | Q-15, language and stack ([§5](../../spec/5-technology.md#open)): can the core be written in Rust — fast enough, lean enough, and built smoothly by coding agents? |
-| **Serves** | The joint session on storage and speed, step 1 of its [six steps](../../implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing) (D-125, D-126) |
+| **Serves** | The joint session on storage and speed, step 1 of its six steps in the implementation guide, `docs/guide/components/c1-kernel.md` (D-125, D-126) |
 | **Time limit** | 1 working day; the brake falls at 1.5 days |
 | **Date** | Specified 13 Nov 2026. Run 13 Nov 2026 |
 | **Failure criterion** | Any threshold below missed, or not built and passing within the time limit |
@@ -99,7 +99,7 @@ Noted in the specification on 13 Nov 2026, with Fareza's consent.
 |---|---|
 | **A long iteration must not reduce its fraction at every step.** With the usual open-source library for large numbers in Rust, that costs 18–41 ms; reducing once at the end gives the same number in 0.15–0.33 ms. CALC-19 allows any way of calculating that gives the identical result. Faster libraries for large numbers exist but are, from memory and not checked, under the LGPL, which the licence filter (D-120) does not accept | The evaluator (C3) |
 | **Kept values must grow in small pieces**, or in a structure that never moves what it holds | The evaluator (C3) and the kernel's value store (C1), part S5 of the joint session |
-| **This bench cannot judge a longest time**, only shares (99 in 100, 9,999 in 10,000) set against a control | The conditions of measuring ([§6](../../implementation/3-testing.md#the-method)), step 5 of the six steps |
+| **This bench cannot judge a longest time**, only shares (99 in 100, 9,999 in 10,000) set against a control | The conditions of measuring (§6 in the implementation guide, `docs/guide/3-testing.md`), step 5 of the six steps |
 | Finding a value by key costs about 3 times the memory and 1.6 times the time of finding it by position | The evaluator (C3), part S5 |
 
 ### How to run it again

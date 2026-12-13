@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Question** | Q-05 and Q-15 ([C1](../../spec/3-components/c1-kernel/README.md#open), [§5](../../spec/5-technology.md#open)), the session's third question (D-125): is the speed of the core reasonable against [the targets](../../spec/6-targets-and-conformance.md#targets-and-failure-criteria) — met at Nusantara's volume on this machine, and estimated for the insurer from a curve? |
-| **Serves** | The joint session on storage and speed, step 5 of its [six steps](../../implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing): parts S5 and S6 of [its plan](../../implementation/components/c1-kernel.md#the-joint-session-on-storage-and-speed--its-closing), as narrowed by D-124 and D-125 (D-141) |
+| **Serves** | The joint session on storage and speed, step 5 of its six steps in the implementation guide, `docs/guide/components/c1-kernel.md`: parts S5 and S6 of its plan in the implementation guide, `docs/guide/components/c1-kernel.md`, as narrowed by D-124 and D-125 (D-141) |
 | **Time limit** | **4 working days** *(D-141; was 2)*, in six stages below. The brake falls at 6 days |
 | **Date** | Specified 20 Nov 2026; closed 24 Nov 2026 (D-145); step 6's try run and closed 24 Nov 2026 (D-147) |
 | **Failure criterion** | Below (D-141) |
@@ -39,7 +39,7 @@ The core passed in [step 4](../Q-15-core/README.md) — module → small compile
 
 ## Where it runs
 
-On the one machine of the session, on Linux in Docker, with limits on cores and memory (D-124, D-128). The version of SQLite used is stated with the result; the one named in [the facts of the products](../../implementation/components/c1-kernel.md#product-facts-checked-for-part-s3-13-nov-2026) is preferred.
+On the one machine of the session, on Linux in Docker, with limits on cores and memory (D-124, D-128). The version of SQLite used is stated with the result; the one named in the facts of the products in the implementation guide, `docs/guide/components/c1-kernel.md` is preferred.
 
 ## Result
 
@@ -404,6 +404,6 @@ The cache no longer decides. What varies is one step: DuckDB joining the 13.9 mi
 - About 5,000 pairs a thread at Nusantara were still read from the index although no reading fell back from the cards; not traced.
 - The copy beside the cards and the work file of each report are costs on disk not counted in D-117's design; keeping the copy as actions are written is not measured.
 
-**Decided by Fareza (D-148):** who computes is answered without a further try — the evaluator in memory, alone; rules are not translated. Making the evaluator faster is work for implementation; reports asked again and again use summaries kept ready. Nusantara's heavy report stays failed here, an open risk measured again in the load test of the whole system ([§6](../../implementation/3-testing.md#the-method), stage 3). No more code is written in this session (D-149).
+**Decided by Fareza (D-148):** who computes is answered without a further try — the evaluator in memory, alone; rules are not translated. Making the evaluator faster is work for implementation; reports asked again and again use summaries kept ready. Nusantara's heavy report stays failed here, an open risk measured again in the load test of the whole system (§6 in the implementation guide, `docs/guide/3-testing.md`, stage 3). No more code is written in this session (D-149).
 
 **Decided by Fareza (D-150):** writing one after another in little memory (stage 5.5: 42 actions a second, building kept values 42% of the time) is answered by a direction, not a try — kept values get a limit of memory and, past it, are kept on disk as derived storage and read back, not built again from the facts. Tested in implementation; at the insurer's scale an open risk (D-124). The numbers of stage 5.5 were measured with a warm cache (stage 5.6); with the cache empty writing may be slower.

@@ -131,4 +131,4 @@ No open question.
 
 - **Growth ("grow far")** — a direction agreed, with no decision of its own: v1 starts on one server, and **no decision may block splitting across many machines later**; one kernel per organisation is already a natural cut for that.
 - **Limits from the standard:** it names no software, database, programming language, or storage format (`00-principles.md` §2). Its reference calculator is written in Python, but it is not normative and is deliberately simple; it is no basis for choosing a production language.
-- **Not here:** the inner technology of v1 — its language, storage, libraries, hosting, and CI —, who holds which key, and how a release is built: [the implementation guide](../implementation/1-technology.md).
+- **Not here:** the inner technology of v1 — its language, storage, libraries, hosting, and CI —, who holds which key, and how a release is built: the implementation guide, `docs/guide/1-technology.md`.

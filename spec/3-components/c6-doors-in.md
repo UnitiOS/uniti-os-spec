@@ -53,7 +53,7 @@ Duties of the doors in and of agents decided in other files: [§1 In scope](../1
 5. **The named reading — a new form of the system.** Lists named in a module (D-119) had no form to be written in: the standard holds values per entity, not tables. A **named reading** holds a card, a rule whose result is a table, parameters, columns, and a mark "work list"; it has a door of its own (D-194, point 2). **An extension of the system.** **Its full form, with the mark "searchable"** (D-119): [reading out](#reading-out), points 3 and 5.
 *D-234:* **the fixed doors and the envelope only grow** — a client ignores a part it does not know; a change that cannot grow, a new door beside the old, kept at least 12 months; **MCP served in its newest revision and the one before** ([§4](../4-cross-cutting.md#the-versions-of-the-system)).
 
-6. **The MCP library** is chosen at implementation ([C6 — for building](../../implementation/components/c6-doors-in.md#other-notes-for-building)); MCP is JSON over HTTP, and since the revision of 28 Jul 2026 without sessions. That revision also changed authorisation; identity's design holds against it ([MCP tools](#mcp-tools), point 7).
+6. **The MCP library** is chosen at implementation (C6 — for building in the implementation guide, `docs/guide/components/c6-doors-in.md`); MCP is JSON over HTTP, and since the revision of 28 Jul 2026 without sessions. That revision also changed authorisation; identity's design holds against it ([MCP tools](#mcp-tools), point 7).
 
 **Tested on five cases:**
 
@@ -190,7 +190,7 @@ Duties of the doors in and of agents decided in other files: [§1 In scope](../1
 
 ### Limits of mechanism
 
-*(D-199)* Root question: **how do the doors keep the machine safe from too much, without ever judging meaning?** **Kept:** the doors refuse only for a mechanism — not recognised, a rate limit, a size, not readable — and a refusal at the door is not testimony: it leaves only a technical log (D-110, D-194). The limits **protect the machine, not meaning**, so they are not content of modules. **Every number below is an assumption**, measured again in the load test of the whole system ([testing](../../implementation/3-testing.md#speed-and-load)). *D-243:* the doors and identity's check add ≤ 50 ms (p99) to the core's target; a message from outside the same ([§6](../6-targets-and-conformance.md#targets-and-failure-criteria)).
+*(D-199)* Root question: **how do the doors keep the machine safe from too much, without ever judging meaning?** **Kept:** the doors refuse only for a mechanism — not recognised, a rate limit, a size, not readable — and a refusal at the door is not testimony: it leaves only a technical log (D-110, D-194). The limits **protect the machine, not meaning**, so they are not content of modules. **Every number below is an assumption**, measured again in the load test of the whole system (testing in the implementation guide, `docs/guide/3-testing.md`). *D-243:* the doors and identity's check add ≤ 50 ms (p99) to the core's target; a message from outside the same ([§6](../6-targets-and-conformance.md#targets-and-failure-criteria)).
 
 1. **What is counted, and per whom.**
 
@@ -303,7 +303,7 @@ Duties of the doors in and of agents decided in other files: [§1 In scope](../1
 7. **Rejections, to find patterns.** A door of the system's own, **"rejections"**: the rejection records grouped by kind of action and reason, with a count, each opened page by page; **every record filtered by the read gate as the facts inside it** (D-110); an agent always sees the rejections of its own task. So an agent can see "four in ten orders refused: a supplier outside the list" and propose a fix — material for [the learning loop](#the-learning-loop).
 8. **A dead entry** (hole 17): an entry of "may see" that reads `subject_key`, in a workflow no reaction of the set wakes with gathering, opens nothing. **A warning in the report before installing**, not a refusal: a reaction that gathers may come from another module later ([C10](c10-module-lifecycle.md#installing)).
 
-*D-207:* **the fences of a workflow are proved by examples of the kind `agent`** ([the format](c2-model-store/12-module-text-format.md#the-example-of-a-workflow-agent), D-206); their running in v1: the route of the kind `agent` in [C10](c10-module-lifecycle.md#its-doors), door 4 (D-365, D-375); when it is built: [C6 — for building](../../implementation/components/c6-doors-in.md#other-notes-for-building).
+*D-207:* **the fences of a workflow are proved by examples of the kind `agent`** ([the format](c2-model-store/12-module-text-format.md#the-example-of-a-workflow-agent), D-206); their running in v1: the route of the kind `agent` in [C10](c10-module-lifecycle.md#its-doors), door 4 (D-365, D-375); when it is built: C6 — for building in the implementation guide, `docs/guide/components/c6-doors-in.md`.
 
 **Tested on nine cases:**
 
@@ -402,14 +402,14 @@ The vocabulary of the meta view (D-183): [C2 rules](c2-model-store/05-rules-and-
 
 ### Its doors
 
-*(D-367)* **Its doors to outside parties are not numbered here**: each is generated from the module set, or one of the closed list of the system's own ([concept](#concept-and-boundaries), point 2; D-194). Below, **its doors to the components inside**, each with its callers, and what is given and what is answered ([component manifests](../../implementation/2-stages.md#component-manifests)).
+*(D-367)* **Its doors to outside parties are not numbered here**: each is generated from the module set, or one of the closed list of the system's own ([concept](#concept-and-boundaries), point 2; D-194). Below, **its doors to the components inside**, each with its callers, and what is given and what is answered (component manifests in the implementation guide, `docs/guide/2-stages.md`).
 
 | # | Door | Callers | Given → answered | From |
 |---|---|---|---|---|
 | 1 | **Apply an incoming mapping** | *D-365:* the module lifecycle's runner of examples (C10), for examples of the kinds `message_in` and `answer` ([C10](c10-module-lifecycle.md#its-doors), door 4) | A message as an example holds it, an incoming mapping, and an example kernel → the action it becomes — the match and the changes carried out as for a message from outside ([messages from outside](#messages-from-outside)), finding or creating an entity left to the write gate —, which the runner then submits through the write gate; or the mapping's refusal, as the example states it ([the format](c2-model-store/12-module-text-format.md#the-example-of-a-message-in)) | D-81, D-197, D-365 |
 | 2 | **Carry an answer into an action** | The doors out (C11), with the reply on the same call ([C11](c11-doors-out.md#concept-and-boundaries)) | The answer to one of our own calls, and the decision to send it answers → the action its incoming mapping makes, submitted through the write gate, **its request key derived from that decision**, so that an answer received twice gets the first result ([messages from outside](#messages-from-outside), point 1); a refusal by the recipient is not mapped — the doors out record it themselves (point 2) | D-22, D-197, D-354 |
 
-*For building* — the build sheet of the doors in, when each door is first built, the MCP library, and its tests: [C6 — for building](../../implementation/components/c6-doors-in.md).
+*For building* — the build sheet of the doors in, when each door is first built, the MCP library, and its tests: C6 — for building in the implementation guide, `docs/guide/components/c6-doors-in.md`.
 
 ## Open
 

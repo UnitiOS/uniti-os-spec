@@ -28,7 +28,7 @@ Fareza (6 Dec 2026), before implementation starts:
 | An MCP server reached over the internet uses OAuth: the person logs in on the server's own page and allows the agent | [C7](../spec/3-components/c7-identity.md) |
 | **Community OS is itself an organisation, with its own kernel**, and **the home of community modules**, where they are frozen and signed | [§2](../spec/2-architecture.md) (D-38, D-39); [C10](../spec/3-components/c10-module-lifecycle.md) (D-62, D-218) |
 | Releases of the system **signed**; how, chosen in §5 | [§5](../spec/5-technology.md) (D-222, D-234) |
-| **Who builds v1:** coding agents, with Fareza supervising **through tests and results, not by reading code** | [§6 notes](../implementation/2-stages.md#matters-decided-at-implementation) |
+| **Who builds v1:** coding agents, with Fareza supervising **through tests and results, not by reading code** | §6 notes in the implementation guide, `docs/guide/2-stages.md` |
 
 ## The analysis
 
@@ -257,10 +257,10 @@ Forcing it would mean storage in an outside PostgreSQL — the written fallback 
 
    | Item | Decided in |
    |---|---|
-   | ~~The point of freezing the format of the data~~ — *decided, D-317* | [§6](../implementation/2-stages.md#the-frame-of-implementation) |
+   | ~~The point of freezing the format of the data~~ — *decided, D-317* | §6 in the implementation guide, `docs/guide/2-stages.md` |
    | ~~Whether v1 is open source, now with a cost of CI~~ — *decided, D-299:* Apache-2.0 | [§5](../spec/5-technology.md#specification) |
    | ~~The tools of CI; how releases are signed~~ — *landed, D-303 – D-306* | [§5](../spec/5-technology.md#specification) |
-   | ~~Where backups go off the machine; how notices reach the operator~~ — *decided, D-330, D-331* | [§6](../implementation/4-operations.md#unitis-own-installations) |
+   | ~~Where backups go off the machine; how notices reach the operator~~ — *decided, D-330, D-331* | §6 in the implementation guide, `docs/guide/4-operations.md` |
    | Open sign-up with onboarding | Later, after the milestone |
    | What is not verified — Google for Startups in 2026, an e2-micro, Vercel's terms | Checked before buying, in phase 0 |
 

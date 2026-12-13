@@ -255,7 +255,7 @@ So **the assumption of D-26** — that a platform can carry a permission per tas
 3. **What may leave a test kernel.**
    - **HTTP is safe by structure:** every call needs a secret, and a test kernel holds only the secrets of its kind — Stripe's test key reaches only Stripe's test mode. **Stated openly:** a real key entered as the test key lets a real call out — a deliberate act, beyond what structure can stop.
    - **E-mail:** the test account of a sending service may be a real one, so a real customer's address typed into test data would receive. So **a test kernel has a list of the addresses that may receive from it** — domains or addresses, **empty by default**, a setting of the test kernel kept by its administrator. **An e-mail to any other address is "not sent", its reason "test kernel"** — a fourth reason. *Not chosen:* relying on a sending service that catches every message — nothing makes a test kernel use one. So **a real sending account entered in a test kernel** still reaches only the addresses on its list (D-215).
-4. **The load map** ([testing](../../implementation/3-testing.md#speed-and-load), D-49):
+4. **The load map** (testing in the implementation guide, `docs/guide/3-testing.md`, D-49):
 
 | Work | How often | Expensive? |
 |---|---|---|
@@ -287,7 +287,7 @@ So **the assumption of D-26** — that a platform can carry a permission per tas
 
 ### Its doors
 
-*(D-352)* Each door with its callers, and what is given and what is answered ([component manifests](../../implementation/2-stages.md#component-manifests)). **Delivering a decision to send, and waking an agent, are not doors:** no component calls them; the doors out read their work from the facts, through the evaluator's door 13 ([concept](#concept-and-boundaries), point 2).
+*(D-352)* Each door with its callers, and what is given and what is answered (component manifests in the implementation guide, `docs/guide/2-stages.md`). **Delivering a decision to send, and waking an agent, are not doors:** no component calls them; the doors out read their work from the facts, through the evaluator's door 13 ([concept](#concept-and-boundaries), point 2).
 
 | # | Door | Callers | Given → answered | From |
 |---|---|---|---|---|
@@ -297,7 +297,7 @@ So **the assumption of D-26** — that a platform can carry a permission per tas
 | 3 | **Fetch a package** | C10: "bring in a package" from an address; versions missing, fetched when connected | An address, or the versions missing; no secret carried, so only what a home serves to anyone — a package not open to all is brought in from a file (D-354) → the package, which C10 judges by its three checks and the home's signature (D-62, D-218) | D-168, D-169, D-208, D-213, D-354 |
 | 4 | **Fetch what waits in Community OS** | C10, when the organisation connects | Not stated → the offers waiting for the organisation's modules, and the reasons for declining its own offers | D-169, D-208 |
 | | ***To the installation*** — *D-354:* called by **the installation's operations**, one per installation | | | |
-| 5 | **Fetch the signed list of releases** | The installation's operations, once a day, unless the operator turns it off (D-354) | Nothing — a fetch only, sending no data, no secret → the signed list of releases, checked by its signature; a security release that applies is an alarm | D-213, D-328, D-354; [§6 operations](../../implementation/4-operations.md#unitis-own-installations) |
+| 5 | **Fetch the signed list of releases** | The installation's operations, once a day, unless the operator turns it off (D-354) | Nothing — a fetch only, sending no data, no secret → the signed list of releases, checked by its signature; a security release that applies is an alarm | D-213, D-328, D-354; §6 operations in the implementation guide, `docs/guide/4-operations.md` |
 | 6 | **Send the system's own e-mail** | The installation's operations (D-354): the operator's alarms; the e-mail to an organisation's administrators when its writing is closed | The address, a subject and plain text → handed by SMTP to **the installation's sending service**, a setting of the operator: accepted, or refused ([channels](#channels-and-the-shape-of-a-call), point 3). *D-354:* the administrators are read as recipients through the read gate's door 10 ([C12](c12-read-gate.md#its-doors)) — *D-355:* which answers the administrators of an organisation and their addresses; the outcome goes to the technical log | D-238, D-240, D-245, D-354, D-355 |
 | 7 | **Call the operator's webhook** | The installation's operations (D-354): the operator's alarms, as a second way | An alarm → a call to the webhook the operator sets; its shape not fixed by this specification ([§6](../6-targets-and-conformance.md#not-fixed-by-this-specification), D-354) | D-238, point 2; D-331; D-354 |
 | 8 | **Watch another installation's health** | The installation's operations (D-354) | The address of health of another installation, a setting of the operator → answered, or silent; silent is an alarm. How often: not fixed by this specification ([§6](../6-targets-and-conformance.md#not-fixed-by-this-specification), D-354) | D-208, point 1; D-331; D-354 |
@@ -312,7 +312,7 @@ So **the assumption of D-26** — that a platform can carry a permission per tas
 - **Releasing and cancelling messages held at the ceiling** are the kinds of action "release held messages" and "cancel held messages" of System, each naming a mapping and a day (D-355), recorded through the write gate by an administrator (D-213); they reach the doors out as facts. *D-354:* read through the evaluator's door 13, widened to them; the doors out then record "not sent, cancelled at the ceiling" as the result of a cancelled message.
 - **Stopping while an organisation's writing is closed** (D-245): *D-354:* the evaluator's door 13 also answers whether the organisation's kernel is open for writing; while it is closed, the doors out send nothing (D-240).
 
-*For building* — the build sheet of the doors out, when each door is first built, and its tests: [C11 — for building](../../implementation/components/c11-doors-out.md).
+*For building* — the build sheet of the doors out, when each door is first built, and its tests: C11 — for building in the implementation guide, `docs/guide/components/c11-doors-out.md`.
 
 ## Open
 

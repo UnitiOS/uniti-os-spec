@@ -243,7 +243,7 @@ Duties of the module lifecycle decided in other files: [§2 Module lifecycle](..
 
 ### Its doors
 
-*(D-367)* Each door with its callers, and what is given and what is answered ([component manifests](../../implementation/2-stages.md#component-manifests)). The doors used by persons, agents, the Studio, and developers come to it through the doors in ([C6](c6-doors-in.md)); an act that binds comes confirmed from identity's confirmation page ([C7](c7-identity.md#its-doors), door 12).
+*(D-367)* Each door with its callers, and what is given and what is answered (component manifests in the implementation guide, `docs/guide/2-stages.md`). The doors used by persons, agents, the Studio, and developers come to it through the doors in ([C6](c6-doors-in.md)); an act that binds comes confirmed from identity's confirmation page ([C7](c7-identity.md#its-doors), door 12).
 
 | # | Door | Callers | Given → answered | From |
 |---|---|---|---|---|
@@ -279,7 +279,7 @@ Duties of the module lifecycle decided in other files: [§2 Module lifecycle](..
 
 **Not doors of the module lifecycle:** accepting or declining an offer — kinds of action of System, recorded through the write gate (D-169); the behaviour-change report and the impact — the graph's door 43 and the evaluator's door 7, which it asks.
 
-*For building* — the module lifecycle's build sheet, when each door is first built, and its tests: [C10 — for building](../../implementation/components/c10-module-lifecycle.md).
+*For building* — the module lifecycle's build sheet, when each door is first built, and its tests: C10 — for building in the implementation guide, `docs/guide/components/c10-module-lifecycle.md`.
 
 ## Open
 

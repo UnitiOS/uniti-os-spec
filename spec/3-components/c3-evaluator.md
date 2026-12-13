@@ -38,9 +38,9 @@
 | 7 | **Honest.** Empty or not computable, with a reason, never a guess; an estimate is not a computed value but a fact with an actor and an approver | CALC-28..30; D-15 |
 | 8 | **What judges or acts comes only from frozen rules.** Constraints, conditions of reactions, and read rules are frozen and proved by examples; a free question only answers | The read gate judges a free question **before** it is computed, and it reads only details the asker may read (D-101, point 5) — in two layers: before computing and, before anything is released, on what was really read (D-107) |
 
-**The direction of speed.** The evaluator is fast because it **keeps results ready and updates them step by step**, per action — not because of where the arithmetic runs. Computing outside the database does not make it faster by itself: data must still be brought to it. Measured at Nusantara's volume (D-147, D-148, D-150); the insurer's scale, which does not fit in memory, is an open risk measured in the load test of the whole system ([§6](../../implementation/3-testing.md#speed-and-load), D-124).
+**The direction of speed.** The evaluator is fast because it **keeps results ready and updates them step by step**, per action — not because of where the arithmetic runs. Computing outside the database does not make it faster by itself: data must still be brought to it. Measured at Nusantara's volume (D-147, D-148, D-150); the insurer's scale, which does not fit in memory, is an open risk measured in the load test of the whole system (§6 in the implementation guide, `docs/guide/3-testing.md`, D-124).
 
-*(D-148)* **Who computes: the evaluator in memory, alone.** Rules are never translated into SQL or into another engine's language, also for heavy reports: one reader of the rule language. Heavy reports read the two-range cards (D-147) and are computed by the evaluator in batches. Reports asked again and again use **summaries kept ready** (D-117), the step that comes after the cards by failure criterion 5 ([§6](../6-targets-and-conformance.md#targets-and-failure-criteria)). Nusantara's heavy report keeps its target of 10 seconds, reachable only with summaries kept ready. **An open risk with a trigger:** measured in the load test of the whole system ([testing](../../implementation/3-testing.md#speed-and-load)).
+*(D-148)* **Who computes: the evaluator in memory, alone.** Rules are never translated into SQL or into another engine's language, also for heavy reports: one reader of the rule language. Heavy reports read the two-range cards (D-147) and are computed by the evaluator in batches. Reports asked again and again use **summaries kept ready** (D-117), the step that comes after the cards by failure criterion 5 ([§6](../6-targets-and-conformance.md#targets-and-failure-criteria)). Nusantara's heavy report keeps its target of 10 seconds, reachable only with summaries kept ready. **An open risk with a trigger:** measured in the load test of the whole system (testing in the implementation guide, `docs/guide/3-testing.md`).
 
 **Free questions are in v1.** Five kinds of question, and what v1 does with each:
 
@@ -86,7 +86,7 @@ A free question is **only an answer**: never used by a constraint, a reaction, o
 | 5 | Clinic | A critical lab result sent to the doctor on duty | ✓ Content and recipient computed by the evaluator; the content filtered by C12 by the recipient's read rules (D-80, case 3) |
 | 6 | Studio | The quality rule "every setting has sensible bounds" (D-79) | ✓ Computed over the meta view. *Found:* **a second source** — facts about modules come from the graph, not from the kernel |
 | 7 | School | A teacher's agent asks the average grade per class, with no formula in any module | ✓ With discipline 8: the teacher may read only the grades of their own class, so the averages of other classes are refused, not summarised |
-| 8 | Insurance | A policy's cap read by every claim, at scale | ✓ In principle: the cap kept ready and updated per claim. The numbers in the load test of the whole system ([§6](../../implementation/3-testing.md#speed-and-load)) |
+| 8 | Insurance | A policy's cap read by every claim, at scale | ✓ In principle: the cap kept ready and updated per claim. The numbers in the load test of the whole system (§6 in the implementation guide, `docs/guide/3-testing.md`) |
 
 ### The questions that can be asked
 
@@ -272,7 +272,7 @@ The default for people and agents: **the latest state when it is cheap; otherwis
 |---|---|---|
 | A structured trace | The evaluator | Every node has an address, so it can be cited |
 | Labels and text | The graph | Names of properties in the business's language, explanations of rules, messages |
-| A narrative | Doors out and agents | **Every number in it comes from the trace and cites its node**; an AI may phrase, never compute (D-32). For outside agents (D-08) this is a requirement of the agent's test ([§6](../../implementation/3-testing.md#the-outside-agents-test), Q-23), not something the system can enforce (D-108) |
+| A narrative | Doors out and agents | **Every number in it comes from the trace and cites its node**; an AI may phrase, never compute (D-32). For outside agents (D-08) this is a requirement of the agent's test (§6 in the implementation guide, `docs/guide/3-testing.md`, Q-23), not something the system can enforce (D-108) |
 
 A mechanical explanation from the trace and the labels is always available and always the same; an AI's narrative is only a view on top of it. **The evaluator stops at the structured trace.**
 
@@ -398,7 +398,7 @@ Branches not taken, `let` names not used, and members not reached cannot change 
 
 ### What is kept ready
 
-*(D-106)* Root question: **how to answer fast without ever answering differently** from computing from the facts? The evaluator is **kept in memory per organisation while the organisation is awake** (D-150, D-370); numbers, where values are stored, and technology are left to implementation (D-91, D-155; [the guide](../../implementation/components/c3-evaluator.md)).
+*(D-106)* Root question: **how to answer fast without ever answering differently** from computing from the facts? The evaluator is **kept in memory per organisation while the organisation is awake** (D-150, D-370); numbers, where values are stored, and technology are left to implementation (D-91, D-155; the guide, `docs/guide/components/c3-evaluator.md`).
 
 **From the standard.** A kept value may be discarded and rebuilt at any time; if it differs from a calculation from the facts, the facts win (CALC-46); it names the last fact taken into account (CALC-45); any way of computing is allowed if the result is exactly the same (CALC-19). **From the reactions paper test:** the cost is **one evaluation**, not the number of reactions — a dependency index plus step-by-step updates ([paper test](../../appendix/reactions-paper-test.md) §4).
 
@@ -454,7 +454,7 @@ Branches not taken, `let` names not used, and members not reached cannot change 
 | What a screen gets | The evaluator's answer with its position; it does not know the source, and one screen may mix projections, timelines, facts, and traces. Nothing reads the kernel directly: every reading goes through the doors and the read gate (D-110) |
 | The test | **With all derived storage dropped, every answer stays the same — only slower.** The double run of point 3, over all derived storage |
 
-6. **Kept values in little memory** *(D-150)*: kept values have **a limit of memory**; past it they are **kept on disk as derived storage** and read back, not built again from the facts. Why: at 15 million actions in 2.5 GB — the data about ten times the memory, as at the insurer — writing one after another fell to 42 actions a second (failure line about 55), and building kept values again took 42% of the time of writing (16 – 18% at Nusantara's volume in 16 GB, where writing met its target, thin). The cause is kept values dropped from memory and built again, not the order of writing. Tested in implementation; at the insurer's scale **an open risk** (D-124), measured in the load test of the whole system ([testing](../../implementation/3-testing.md#speed-and-load)).
+6. **Kept values in little memory** *(D-150)*: kept values have **a limit of memory**; past it they are **kept on disk as derived storage** and read back, not built again from the facts. Why: at 15 million actions in 2.5 GB — the data about ten times the memory, as at the insurer — writing one after another fell to 42 actions a second (failure line about 55), and building kept values again took 42% of the time of writing (16 – 18% at Nusantara's volume in 16 GB, where writing met its target, thin). The cause is kept values dropped from memory and built again, not the order of writing. Tested in implementation; at the insurer's scale **an open risk** (D-124), measured in the load test of the whole system (testing in the implementation guide, `docs/guide/3-testing.md`).
 
 **Tested on eight cases:**
 
@@ -654,7 +654,7 @@ A division of the work inside one component, not new components. How it is built
 | 6 | Installing | A new version | ✓ The timelines of the next set prepared with its kept values (D-106); the changes at the cut marked "a new module set"; C5 takes a baseline (D-23) |
 | 7 | Personal data | A redaction | ✓ It comes in the stream; the dependencies of the data find the kept values that used the value; they are discarded and rebuilt. Answers which kept values used a redacted value. *Found:* every change names its cause (point 6) |
 
-*For building* — the evaluator's build sheet, when each part is built, and its tests: [C3 — for building](../../implementation/components/c3-evaluator.md).
+*For building* — the evaluator's build sheet, when each part is built, and its tests: C3 — for building in the implementation guide, `docs/guide/components/c3-evaluator.md`.
 
 ## Open
 
